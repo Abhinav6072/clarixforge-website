@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --cf-bg-primary: #09090b;
+  --cf-bg-surface: #111115;
+  --cf-bg-elevated: #18181d;
+  --cf-ivory: #f7f5f0;
+  --cf-muted: #a1a1aa;
+  --cf-amber: #e89b3c;
+  --cf-champagne: #f5c77e;
+  --cf-emerald: #34d399;
+}
+
+html {
+  background-color: #09090b;
+  color: #f7f5f0;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background-color: #09090b;
+  color: #f7f5f0;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+.cf-accent-text {
+  background: linear-gradient(120deg, #f7f5f0 0%, #f5c77e 52%, #e89b3c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cf-accent-btn {
+  background: #f7f5f0;
+  color: #09090b;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.cf-accent-btn:hover {
+  background: #f5c77e;
+  transform: translateY(-1px);
+}
+
+.cf-surface {
+  background: rgba(17, 17, 21, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.cf-hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes cf-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.cf-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cf-marquee 28s linear infinite;
+}
+
+.cf-marquee-track:hover {
+  animation-play-state: paused;
+}

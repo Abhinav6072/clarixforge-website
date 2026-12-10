@@ -1,0 +1,15 @@
+# Dependencies & build
+/node_modules
+/.next
+/out
+next-env.d.ts
+
+# Secrets & environment
+.env
+.env*.local
+
+# Local fallback storage & logs
+/.data
+*.log
+*.tsbuildinfo
+.DS_Store

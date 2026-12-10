@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" fill="none">
+  <defs>
+    <linearGradient id="cf-lux-dark" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5C77E"/>
+      <stop offset="55%" stop-color="#E89B3C"/>
+      <stop offset="100%" stop-color="#B4691E"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="160" rx="20" fill="#09090B"/>
+  <g transform="translate(26, 20)">
+    <rect x="6" y="6" width="108" height="108" rx="26" fill="#101014" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+    <path d="M68 35H47C39.268 35 33 41.268 33 49V71C33 78.732 39.268 85 47 85H68" stroke="url(#cf-lux-dark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 49H87M56 64H80M56 49V85" stroke="#F7F5F0" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="87" cy="49" r="4.5" fill="#E89B3C"/>
+  </g>
+  <text x="168" y="84" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#F7F5F0">Clarix<tspan fill="#E89B3C">Forge</tspan></text>
+  <text x="170" y="114" font-family="'JetBrains Mono', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="6" fill="#A1A1AA">TECHNOLOGIES</text>
+</svg>
