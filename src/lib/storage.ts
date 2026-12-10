@@ -1,4 +1,5 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import { MongoClient } from "mongodb";
 
@@ -30,7 +31,7 @@ async function getMongoCollection() {
 export async function saveSubmission(
   type: "contact" | "project_inquiry",
   data: Record<string, unknown>
-): Promise<{ storage: "mongodb" | "local_json"; id: string }> {
+): Promise<{ storage: "mongodb" | "local_json" | "memory_only"; id: string }> {
   const record: StoredSubmission = {
     id: `sub_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     type,
@@ -48,19 +49,26 @@ export async function saveSubmission(
     console.error("[storage] MongoDB insert failed, falling back to local store:", err);
   }
 
-  const dataDir = path.join(process.cwd(), ".data");
+  const baseDir = process.env.VERCEL ? os.tmpdir() : process.cwd();
+  const dataDir = path.join(baseDir, ".data");
   const filePath = path.join(dataDir, "submissions.json");
-  await fs.mkdir(dataDir, { recursive: true });
 
-  let existing: StoredSubmission[] = [];
   try {
-    const raw = await fs.readFile(filePath, "utf8");
-    existing = JSON.parse(raw) as StoredSubmission[];
-  } catch {
-    existing = [];
-  }
+    await fs.mkdir(dataDir, { recursive: true });
 
-  existing.push(record);
-  await fs.writeFile(filePath, JSON.stringify(existing, null, 2), "utf8");
-  return { storage: "local_json", id: record.id };
+    let existing: StoredSubmission[] = [];
+    try {
+      const raw = await fs.readFile(filePath, "utf8");
+      existing = JSON.parse(raw) as StoredSubmission[];
+    } catch {
+      existing = [];
+    }
+
+    existing.push(record);
+    await fs.writeFile(filePath, JSON.stringify(existing, null, 2), "utf8");
+    return { storage: "local_json", id: record.id };
+  } catch (err) {
+    console.warn("[storage] Local fallback skipped (read-only/serverless env):", err);
+    return { storage: "memory_only", id: record.id };
+  }
 }
