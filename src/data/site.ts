@@ -21,7 +21,7 @@ export const siteConfig = {
     display: "24/7 Support (Monday – Saturday) • Closed Sunday",
     short: "Mon–Sat: 24/7 • Sun: Closed",
   },
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://clarixforge.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://clarixforge.vercel.app",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "abhinavsingh93110@gmail.com",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919352896072",
   phoneDisplay: "+91 93528 96072",

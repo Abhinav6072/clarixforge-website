@@ -7,6 +7,9 @@ export function JsonLdSchema() {
     "@type": "ProfessionalService",
     name: siteConfig.name,
     url: siteConfig.url,
+    image: `${siteConfig.url}/opengraph-image`,
+    logo: `${siteConfig.url}/brand/social-avatar.png`,
+    priceRange: "₹14,999 – ₹1,50,000+",
     description:
       "Software Development, Website Development, E-commerce, Custom CRM, and AI Solutions Agency serving Najafgarh, Delhi, India, US, UK, and Australia.",
     founder: {
@@ -32,6 +35,60 @@ export function JsonLdSchema() {
         closes: "23:59",
       },
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Software & AI Development Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Business Website Development",
+            url: `${siteConfig.url}/services/website-development`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "E-commerce Online Store Development",
+            url: `${siteConfig.url}/services/ecommerce`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Custom Software, CRM & ERP Development",
+            url: `${siteConfig.url}/services/custom-software`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI Chatbots & Knowledge-Base Assistants",
+            url: `${siteConfig.url}/services/ai-solutions`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI Business Workflow Automation",
+            url: `${siteConfig.url}/services/ai-automation`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "SaaS MVP Development",
+            url: `${siteConfig.url}/services/saas-development`,
+          },
+        },
+      ],
+    },
     sameAs: [
       siteConfig.social.linkedin,
       siteConfig.social.instagram,
@@ -39,6 +96,15 @@ export function JsonLdSchema() {
       siteConfig.social.github,
       siteConfig.founder.portfolioUrl,
     ],
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    alternateName: siteConfig.shortName,
+    url: siteConfig.url,
+    inLanguage: "en",
   };
 
   const faqSchema = {
@@ -59,6 +125,10 @@ export function JsonLdSchema() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
       <script
         type="application/ld+json"

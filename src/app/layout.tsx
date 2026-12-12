@@ -51,6 +51,9 @@ export const metadata: Metadata = {
   ],
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
   icons: {
     icon: [
@@ -62,15 +65,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
+    url: siteConfig.url,
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description:
       "Websites, E-commerce Stores, Custom Software & 24/7 AI Assistants built for real business growth.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description:
       "Websites, E-commerce Stores, Custom Software & 24/7 AI Assistants built for real business growth.",
+    images: ["/opengraph-image"],
   },
 };
 

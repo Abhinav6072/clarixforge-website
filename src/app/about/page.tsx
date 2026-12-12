@@ -5,6 +5,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Us",
+  alternates: { canonical: "/about" },
   description:
     "Meet Abhinav Singh, Founder & CEO of ClarixForge Technologies in Najafgarh, Delhi—Full-Stack MERN & Next.js engineer building scalable websites, custom software, and AI solutions.",
 };

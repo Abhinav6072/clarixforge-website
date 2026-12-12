@@ -7,6 +7,7 @@ import { CostCalculator } from "@/components/CostCalculator";
 
 export const metadata: Metadata = {
   title: "Services",
+  alternates: { canonical: "/services" },
   description:
     "Explore Website Development, Custom Software, AI Solutions, Business Automation, E-commerce, and SaaS Development services by ClarixForge Technologies.",
 };

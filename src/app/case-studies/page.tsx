@@ -5,6 +5,7 @@ import { caseStudyBlueprints } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Case Studies & Solution Blueprints",
+  alternates: { canonical: "/case-studies" },
   description:
     "Explore step-by-step ClarixForge Technologies concept architectures showing how websites, AI assistants, and custom software help real businesses.",
 };

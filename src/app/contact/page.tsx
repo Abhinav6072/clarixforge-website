@@ -5,6 +5,7 @@ import { getWhatsAppUrl, siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
+  alternates: { canonical: "/contact" },
   description:
     "Contact ClarixForge Technologies in Najafgarh, Delhi via WhatsApp (+91 93528 96072), Project Inquiry Form, or email.",
 };

@@ -6,6 +6,7 @@ import { InteractiveShowcase } from "@/components/InteractiveShowcase";
 
 export const metadata: Metadata = {
   title: "Portfolio — Live Projects & Concept Demos",
+  alternates: { canonical: "/portfolio" },
   description:
     "Explore live websites built by Abhinav Singh (PDI 360 Points, Kashida Home, Coding Adda) alongside interactive ClarixForge Concept Demos.",
 };
