@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink, Info } from "lucide-react";
 import { liveProjects, portfolioDemos } from "@/data/portfolio";
@@ -43,10 +44,12 @@ export default function PortfolioPage() {
             >
               <div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#09090B]">
-                  <img
+                  <Image
                     src={proj.screenshot}
                     alt={`${proj.title} live website screenshot`}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute right-3 top-3 rounded-full border border-emerald-500/50 bg-[#09090B]/90 px-3 py-0.5 text-[11px] font-semibold text-emerald-300 backdrop-blur-md">
                     {proj.label}

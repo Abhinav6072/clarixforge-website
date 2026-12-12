@@ -7,6 +7,7 @@ import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import { SmoothExperienceProvider } from "@/components/SmoothExperienceProvider";
 import { JsonLdSchema } from "@/components/JsonLdSchema";
 import { AiAssistantWidget } from "@/components/AiAssistantWidget";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { siteConfig, getWhatsAppUrl } from "@/data/site";
 import { MessageSquare } from "lucide-react";
 
@@ -97,17 +98,16 @@ export default function RootLayout({
           <main className="min-h-[calc(100vh-160px)]">{children}</main>
           <Footer />
         </SmoothExperienceProvider>
-        <a
+        <WhatsAppLink
           href={getWhatsAppUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-follow-text="WHATSAPP"
-          aria-label="Chat on WhatsApp"
+          source="floating_cta"
+          dataFollowText="WHATSAPP"
+          ariaLabel="Chat on WhatsApp"
           className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-[#101014]/95 px-4 py-3 text-xs font-semibold text-emerald-300 shadow-2xl backdrop-blur-md transition-transform hover:scale-105"
         >
           <MessageSquare className="h-4 w-4 text-emerald-400" />
           <span className="hidden sm:inline">WhatsApp: +91 93528 96072</span>
-        </a>
+        </WhatsAppLink>
         <AiAssistantWidget />
         <ConsentAnalytics />
       </body>

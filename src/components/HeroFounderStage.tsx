@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import Image from "next/image";
 import { PointerEvent, useEffect, useState } from "react";
 
 interface DanceStep {
@@ -25,10 +26,10 @@ const choreography: DanceStep[] = [
 ];
 
 const sprites = [
-  "/brand/abhinav-dance-1.png",
-  "/brand/abhinav-dance-2.png",
-  "/brand/abhinav-dance-3.png",
-  "/brand/abhinav-dance-4.png",
+  "/brand/abhinav-dance-1.webp",
+  "/brand/abhinav-dance-2.webp",
+  "/brand/abhinav-dance-3.webp",
+  "/brand/abhinav-dance-4.webp",
 ];
 
 export function HeroFounderStage() {
@@ -98,9 +99,13 @@ export function HeroFounderStage() {
           {sprites.map((src, idx) => {
             const active = step.idx === idx;
             return (
-              <img
+              <Image
                 key={src}
                 src={src}
+                width={640}
+                height={1100}
+                priority={idx === 0}
+                sizes="(max-width: 640px) 280px, 310px"
                 alt={`Abhinav Singh dancing step ${idx + 1}`}
                 style={{
                   transform: step.flipX ? "scaleX(-1)" : "scaleX(1)",
@@ -148,9 +153,12 @@ export function HeroFounderStage() {
             }}
           >
             {sprites.map((src, idx) => (
-              <img
+              <Image
                 key={`ref-${src}`}
                 src={src}
+                width={640}
+                height={1100}
+                sizes="260px"
                 alt=""
                 style={{
                   transform: `${step.flipX ? "scaleX(-1)" : "scaleX(1)"} scaleY(-1)`,

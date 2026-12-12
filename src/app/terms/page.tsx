@@ -3,6 +3,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
+  alternates: { canonical: "/terms" },
   description: `Terms & Conditions for ${siteConfig.name} covering scope discovery, milestone payments, intellectual property, and service terms.`,
 };
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, MessageSquare, Clock, Phone } from "lucide-react";
 import { ContactForms } from "@/components/ContactForms";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -46,14 +47,13 @@ export default async function ContactPage({
               <Phone className="h-4 w-4 text-[#E89B3C]" />
               <span>{siteConfig.phoneDisplay}</span>
             </div>
-            <a
+            <WhatsAppLink
               href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
+              source="contact_card"
               className="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300"
             >
               Open WhatsApp Chat &rarr;
-            </a>
+            </WhatsAppLink>
           </div>
 
           <div className="cf-surface rounded-3xl p-6">

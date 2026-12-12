@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Layers } from "lucide-react";
 import { ServiceItem, servicesData } from "@/data/services";
 import { getWhatsAppUrl } from "@/data/site";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 
 export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
   const related = servicesData.filter((s) => s.slug !== service.slug).slice(0, 3);
@@ -31,14 +32,13 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
               Discuss Your {service.shortTitle} Scope
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
+            <WhatsAppLink
               href={getWhatsAppUrl(`Hi Abhinav, I want to discuss ${service.title} with ClarixForge Technologies.`)}
-              target="_blank"
-              rel="noopener noreferrer"
+              source={`service_${service.slug}`}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111115] px-6 py-3 text-sm font-semibold text-[#F7F5F0] hover:border-[#E89B3C]/60"
             >
               WhatsApp Consultation
-            </a>
+            </WhatsAppLink>
           </div>
         </div>
       </section>

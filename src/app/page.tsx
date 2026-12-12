@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -21,6 +22,7 @@ import { InteractiveShowcase } from "@/components/InteractiveShowcase";
 import { PricingSection } from "@/components/PricingSection";
 import { CostCalculator } from "@/components/CostCalculator";
 import { FaqSection } from "@/components/FaqSection";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 
 const serviceSimpleCopy: Record<string, { plainTitle: string; benefit: string; icon: React.ReactNode }> = {
   "website-development": {
@@ -110,15 +112,14 @@ export default function HomePage() {
                 >
                   View Live Projects
                 </Link>
-                <a
+                <WhatsAppLink
                   href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  source="hero_cta"
                   className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-5 py-3.5 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20"
                 >
                   <MessageSquare className="h-4 w-4" />
                   WhatsApp
-                </a>
+                </WhatsAppLink>
               </div>
 
               <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-6 text-left">
@@ -197,10 +198,12 @@ export default function HomePage() {
             >
               <div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#09090B]">
-                  <img
+                  <Image
                     src={proj.screenshot}
                     alt={`${proj.title} live website preview`}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute right-3 top-3 rounded-full border border-emerald-500/50 bg-[#09090B]/90 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 backdrop-blur-md">
                     {proj.label}

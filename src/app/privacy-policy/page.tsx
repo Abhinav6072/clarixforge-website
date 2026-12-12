@@ -3,6 +3,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  alternates: { canonical: "/privacy-policy" },
   description: `Privacy Policy for ${siteConfig.name} covering inquiry data handling, consent-based analytics, and user rights.`,
 };
 

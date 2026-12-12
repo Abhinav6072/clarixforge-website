@@ -41,7 +41,7 @@ export const liveProjects: LiveProject[] = [
     category: "Automotive Platform",
     title: "PDI 360 Points — Automotive Inspection Platform",
     liveUrl: "https://www.pdi360points.com/",
-    screenshot: "/projects/pdi360points.png",
+    screenshot: "/projects/pdi360points.webp",
     description:
       "Production automotive pre-delivery inspection platform built for vehicle buyers—featuring 360-point technical checks, inspector booking flows, and verified PDF diagnostic reports.",
     highlights: [
@@ -57,7 +57,7 @@ export const liveProjects: LiveProject[] = [
     category: "E-commerce Website",
     title: "Kashida Home — Luxury Bedding & Home Store",
     liveUrl: "https://www.kashidahome.com/",
-    screenshot: "/projects/kashidahome.png",
+    screenshot: "/projects/kashidahome.webp",
     description:
       "Live D2C e-commerce storefront for Indian cotton luxury bedding, bedsheets, and home essentials—designed around visual product storytelling and smooth mobile shopping.",
     highlights: [
@@ -73,7 +73,7 @@ export const liveProjects: LiveProject[] = [
     category: "Full-Stack Web Platform",
     title: "Coding Adda — Interactive Learning Platform",
     liveUrl: "https://coding-adda-three.vercel.app/",
-    screenshot: "/projects/coding-adda.png",
+    screenshot: "/projects/coding-adda.webp",
     description:
       "Full-stack MERN learning platform combining structured programming paths, real-time community discussions, and progress tracking.",
     highlights: [
