@@ -51,7 +51,9 @@ export const metadata: Metadata = {
     "ClarixForge Technologies",
   ],
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "c9O13PwMwbvWQLJWZ9BYI8FpEJ0MLEX2Um8wAHegqkA",
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
       ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
       : undefined,
